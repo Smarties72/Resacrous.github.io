@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RésaCrous</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <img class="site-logo" src="Projet ResaCrous/logoRésaCrous.png" alt="RésaCrous">
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="#produits">Nos produits</a>
+            <a href="#questions">Les Crous' Questions</a>
+            <a class="login-link" href="main.html">ma réservation</a>
+        </nav>
+        <a class="login-link" href="index.html">Se déconnecter</a>
+    </header>
+    <aside class="sidebar">
+        <nav>
+            <a id="trio" href="menu_trio.html">MENU TRIO</a>
+            <a href="plats_chaud.html">LES P'TITS RÉCHAUFFENT</a>
+            <a id="plaisirs" href="desserts.html">LES P'TITS PLAISIRS</a>
+        </nav>
+    </aside>
+    <main class="contenu">
+        <h2>Choisissez le dessert de votre choix</h2>
+        <h1>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Les desserts</h1>
+        <form action="" method="get">
+            <div class="dish-options">
+                <div class="dish-option">
+                    <label for="muff-choice">Muffin Chocolat</label>
+                    <img id="muff-image" src="Projet ResaCrous/MuffinChocolat.png" alt="Muffin Chocolat">
+                    <select id="muff-choice" name="muffin">
+                        <option value="mc" selected>Muffin chocolat</option>
+                        <option value="mcaramel">Muffin caramel</option>
+                    </select>
+                </div>
+    
+            </div>
+        </form>
+    </main>
+    <script>
+        const imageMuffinChocolat = document.querySelector("#muff-image");
+        const imageMuffinCaramel = document.querySelector("#muff-image");
+
+        document.querySelector("#muff-choice").addEventListener("change", (event) => {
+            const image = event.target.value === "mcaramel" ? "Projet ResaCrous/MuffinCaramel.png" : "Projet ResaCrous/MuffinChocolat.png";
+            imageMuffinChocolat.src = image;
+            imageMuffinChocolat.alt = event.target.value === "mcaramel" ? "Muffin caramel" : "Muffin chocolat";
+        });
+    </script>
+</body>
+</html>
