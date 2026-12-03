@@ -25,24 +25,60 @@
     </aside>
     <main class="contenu">
         <h2>1 sandwich OU quiche OU pasta-box + 2 fruits OU compotes OU moelleux (choco ou citron) =</h2>
-        <h1>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;LE MENU TRIO</h1>
+        <h1>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Les plats chauds</h1>
         <form action="" method="get">
-            <img src="Projet ResaCrous/panini.jpg" alt="panini">
-            <img src="Projet ResaCrous/quiche.jpg" alt="quiche">
-            <img src="Projet ResaCrous/pasta-box.jpg" alt="pasta-box">
-            <br>
-            <select name="plats_chaud">
-                <option value="p3f">panini 3 fromage</option>
-                <option value="pj">panini jambon</option>
-                
-                <option value="qlorr">quiche lorraine</option>
-                <option value="qlgm">quiche légume</option>
-                
-                <option value="pbf">pasta-box fromage</option>
-                <option value="pbp">pasta-box pesto</option>
-                <option value="pbb">pasta-box bolognaise</option>
-            </select>
+            <div class="dish-options">
+                <div class="dish-option">
+                    <label for="panini-choice">Panini</label>
+                    <img id="panini-image" src="Projet ResaCrous/paniniFromage.png" alt="Panini 3 fromages">
+                    <select id="panini-choice" name="panini">
+                        <option value="p3f" selected>panini 3 fromage</option>
+                        <option value="pj">panini jambon</option>
+                    </select>
+                </div>
+                <div class="dish-option">
+                    <label for="quiche-choice">Quiche</label>
+                    <img id="quiche-image" src="Projet ResaCrous/Quiche.png" alt="Quiche lorraine">
+                    <select id="quiche-choice" name="quiche">
+                        <option value="qlorr" selected>quiche lorraine</option>
+                        <option value="qlgm">quiche légume</option>
+                    </select>
+                </div>
+                <div class="dish-option">
+                    <label for="pastabox-choice">Pasta-box</label>
+                    <img id="plat-image" src="Projet ResaCrous/pastaboxBolo.png" alt="Pasta-box bolognaise">
+                    <select id="pastabox-choice" name="pasta-box">
+                        <option value="pbf">pasta-box fromage</option>
+                        <option value="pbp">pasta-box pesto</option>
+                        <option value="pbb" selected>pasta-box bolognaise</option>
+                        <option value="pbc">pasta-box Carbo</option>
+                    </select>
+                </div>
+            </div>
         </form>
     </main>
+    <script>
+        const imagePlat = document.querySelector("#plat-image");
+        const imagePanini = document.querySelector("#panini-image");
+        const imageQuiche = document.querySelector("#quiche-image");
+
+        document.querySelector("#panini-choice").addEventListener("change", (event) => {
+            const image = event.target.value === "pj" ? "Projet ResaCrous/paniniJambon.png" : "Projet ResaCrous/paniniFromage.png";
+            imagePanini.src = image;
+            imagePanini.alt = event.target.value === "pj" ? "Panini jambon" : "Panini 3 fromages";
+        });
+
+        document.querySelector("#quiche-choice").addEventListener("change", (event) => {
+            const image = event.target.value === "qlgm" ? "Projet ResaCrous/QuicheLegume.png" : "Projet ResaCrous/Quiche.png";
+            imageQuiche.src = image;
+            imageQuiche.alt = event.target.value === "qlgm" ? "Quiche aux légumes" : "Quiche lorraine";
+        });
+
+        document.querySelector("#pastabox-choice").addEventListener("change", (event) => {
+            const image = event.target.value === "pbc" ? "Projet ResaCrous/pastaboxCarbo.png" : "Projet ResaCrous/pastaboxBolo.png";
+            imagePlat.src = image;
+            imagePlat.alt = event.target.value === "pbc" ? "Pasta-box carbonara" : "Pasta-box bolognaise";
+        });
+    </script>
 </body>
 </html>
