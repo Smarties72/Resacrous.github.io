@@ -125,6 +125,36 @@ img{
   width: 15%;
 }
 
+.dish-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 900px;
+}
+
+.dish-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.dish-option label {
+  font-weight: 700;
+}
+
+.dish-option img {
+  width: 100%;
+  max-width: 240px;
+  height: 180px;
+  object-fit: contain;
+}
+
+.dish-option select {
+  width: 100%;
+  max-width: 240px;
+}
+
 @media (max-width: 700px) {
   .sidebar {
     position: static;
@@ -137,6 +167,10 @@ img{
 }
 
 @media (max-width: 640px) {
+  .dish-options {
+    grid-template-columns: 1fr;
+  }
+
   .site-header {
     grid-template-columns: 1fr auto;
     gap: 16px;
